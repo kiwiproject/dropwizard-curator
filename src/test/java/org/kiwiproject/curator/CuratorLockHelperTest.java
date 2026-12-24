@@ -57,8 +57,8 @@ class CuratorLockHelperTest {
     void shouldCreateInterProcessSemaphoreMutex() {
         // this is unfortunately a bit too "clear box" in that it knows about the implementation
         // details of creating InterProcessSemaphoreMutex instances
-        when(client.newWatcherRemoveCuratorFramework())
-                .thenReturn(mock(WatcherRemoveCuratorFramework.class));
+        var curatorFramework = mock(WatcherRemoveCuratorFramework.class);
+        when(client.newWatcherRemoveCuratorFramework()).thenReturn(curatorFramework);
 
         lock = lockHelper.createInterProcessSemaphoreMutex(client, "/lock-path");
         assertThat(lock).isNotNull();
